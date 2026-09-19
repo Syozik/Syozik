@@ -1,0 +1,7 @@
+.routes a {
+    text-decoration: underline;
+    text-decoration-color: grey;
+    &:hover {
+        text-decoration-color: var(--foreground);
+    }
+}
