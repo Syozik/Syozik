@@ -2,8 +2,7 @@
     position: fixed;
     top: 0;
     left: 0;
-    height: 100vh;
-    flex: none;
+    height: 100dvh;
     display: flex;
     align-items: center;
 }
@@ -37,7 +36,6 @@
     margin: 0;
     padding: 50px 0;
     display: flex;
-    flex-direction: row;
     justify-content: space-between;
     writing-mode: vertical-rl;
     opacity: 0;

@@ -16,7 +16,7 @@ export default function Header() {
         };
         document.addEventListener("click", closeHeader);
         return () => document.removeEventListener("click", closeHeader);
-    }, );
+    }, [isOpen]);
 
     return (
         <header className={styles.header} data-open={isOpen}>

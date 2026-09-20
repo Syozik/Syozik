@@ -2,10 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
+  images: {
+    qualities: [75, 90],
+  },
 };
-
-module.exports = {
-  allowedDevOrigins: ['oneirocritically-empirical-tianna.ngrok-free.dev'],
-}
 
 export default nextConfig;

@@ -1,9 +1,8 @@
 export default function Socials({ size = 24 }: { size?: number }) {
     return (
-        <div className="socials flex gap-1">
+        <div className="flex gap-1">
             <a target="_blank" href="https://github.com/Syozik">
                 <svg
-                    xmlns="http://w3.org"
                     width={size}
                     height={size}
                     viewBox="-2 -2 28 28"
@@ -14,7 +13,6 @@ export default function Socials({ size = 24 }: { size?: number }) {
             </a>
             <a target="_blank" href="https://tinyurl.com/yc9sfvuw">
                 <svg
-                    xmlns="http://w3.org"
                     width={size}
                     height={size}
                     viewBox="-2 -2 28 28"
@@ -25,7 +23,6 @@ export default function Socials({ size = 24 }: { size?: number }) {
             </a>
             <a target="_blank" href="https://www.instagram.com/rubansk1y">
                 <svg
-                    xmlns="http://w3.org"
                     width={size}
                     height={size}
                     viewBox="-2 -2 28 28"
@@ -36,7 +33,6 @@ export default function Socials({ size = 24 }: { size?: number }) {
             </a>
             <a target="_blank" href="https://youtu.be/dQw4w9WgXcQ?si=QOLlQwt9dBkHP7Kq">
                 <svg
-                    xmlns="http://w3.org"
                     width={size}
                     height={size}
                     viewBox="0 0 24 24"

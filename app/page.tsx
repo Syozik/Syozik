@@ -6,10 +6,10 @@ import styles from "./style/page.module.css";
 
 export default function Homepage() {
     return (
-        <div className="mx-auto flex w-full max-w-5xl flex-col-reverse items-center gap-6 sm:flex-row sm:items-start sm:gap-10">
-            <div className="description max-w-prose space-y-4 text-base/relaxed">
+        <div className="flex w-full flex-col-reverse items-center gap-6 sm:flex-row sm:items-start sm:gap-10">
+            <div className="max-w-prose space-y-4 text-base/relaxed">
                 <p>
-                    Hey there :wave: ! Welcome to my dump. Please note early on that is not a very
+                    Hey there 👋 ! Welcome to my dump. Please note early on that is not a very
                     serious/professional website.
                 </p>
                 <p>This is a place where I can freely express whatever the heck I want.</p>
@@ -21,13 +21,18 @@ export default function Homepage() {
                 <p className="m-0">Here is a website map: </p>
                 <ul className={`${styles.routes} pl-5 list-disc`}>
                     <li>
-                        <Link href="/leetcoder">My daily leetcode solutions</Link>
+                        <Link href="/leetcoder">
+                            My daily leetcode solutions (<i>wip 🛠️</i>)
+                        </Link>
                     </li>
                     <li>
                         <Link href="/photographer">My photography</Link>
                     </li>
                     <li>
                         <Link href="/blogger">My blog</Link>
+                    </li>
+                    <li>
+                        <Link href="https://azul.syozik.dev">Azul board game</Link>
                     </li>
                 </ul>
                 <div className="flex flex-wrap items-center gap-2">

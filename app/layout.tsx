@@ -20,13 +20,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
-        <html
-            lang="en"
-            className={`${rubik.variable} ${geistMono.variable} h-full antialiased`}
-        >
+        <html lang="en" className={`${rubik.variable} ${geistMono.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
                 <Header />
-                <main>{children}</main>
+                <main className="mx-auto w-full max-w-5xl">{children}</main>
             </body>
         </html>
     );

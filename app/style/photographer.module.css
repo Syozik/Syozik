@@ -1,0 +1,218 @@
+.label {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.55;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.tag,
+.more,
+.count,
+.loadMoreButton {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+.tag,
+.loadMoreButton {
+    padding: 0px 5px;
+    color: #ffffff;
+    background: #171717;
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover {
+        background: color-mix(in oklab, #171717 88%, #ffffff);
+    }
+
+    &.selected {
+        color: #171717;
+        background: #ffffff;
+        border-color: #171717;
+
+        &:hover {
+            background: color-mix(in oklab, #ffffff 92%, #171717);
+        }
+    }
+}
+
+.more {
+    padding: 2px 4px;
+    color: var(--foreground);
+    opacity: 0.55;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:hover {
+        opacity: 1;
+        text-decoration-color: var(--foreground);
+    }
+}
+
+.shuffle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    line-height: 0;
+    color: #ffffff;
+    background: #171717;
+    border: 1px solid #ffffff;
+    border-radius: 999px;
+    cursor: pointer;
+
+    &:hover {
+        background: color-mix(in oklab, #171717 88%, #ffffff);
+    }
+
+    &.selected {
+        color: #171717;
+        background: #ffffff;
+        border-color: #171717;
+
+        &:hover {
+            background: color-mix(in oklab, #ffffff 92%, #171717);
+        }
+    }
+}
+
+.tag:focus-visible,
+.more:focus-visible,
+.shuffle:focus-visible,
+.loadMoreButton:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+}
+
+.gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.row {
+    display: flex;
+    align-items: flex-start;
+}
+
+.photo {
+    margin: 0;
+    /* lets the caption shrink and truncate instead of widening the tile */
+    min-width: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 6px;
+        /* placeholder block while the image loads */
+        background: color-mix(in oklab, var(--foreground) 6%, transparent);
+    }
+}
+
+.single {
+    gap: 40px;
+
+    .row {
+        display: block;
+    }
+
+    .photo {
+        margin-inline: auto;
+    }
+
+    .caption {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        white-space: normal;
+    }
+}
+
+.date {
+    margin-left: 10px;
+    opacity: 0.6;
+}
+
+.caption {
+    margin-top: 6px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.75rem;
+    opacity: 0.7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.loadMore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.count {
+    opacity: 0.55;
+}
+
+.loadMoreButton {
+    padding: 4px 16px;
+}
+
+.open {
+    display: block;
+    width: 100%;
+    cursor: pointer;
+}
+
+.lightbox {
+    margin: auto;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+
+    &::backdrop {
+        background: rgb(0 0 0 / 0.9);
+    }
+
+    .caption {
+        color: #ffffff;
+        white-space: normal;
+    }
+}
+
+:global(html):has(.lightbox[open]) {
+    overflow: hidden;
+}
+
+.lightboxPhoto {
+    margin: 0;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        background: rgb(255 255 255 / 0.08);
+    }
+}
+
+.close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+}
