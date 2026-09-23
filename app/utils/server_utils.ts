@@ -1,7 +1,8 @@
 import "server-only";
+
 import { promises as fs } from "fs";
 import sharp from "sharp";
-import { imagesInfo } from "../types";
+import { Blog, imagesInfo } from "../types";
 
 async function readDimensions(file: string) {
     const {
@@ -41,4 +42,25 @@ export async function fetchImagesInfo(): Promise<imagesInfo> {
         }
     }
     return { images, tags };
+}
+
+export async function fetchBlogs(): Promise<Blog[]> {
+    const blogFiles = await fs.readdir(process.cwd() + "/blogs");
+    const blogs: Blog[] = [];
+    for (const blogFile of blogFiles) {
+        try {
+            const { metadata } = await import(`@/blogs/${blogFile}`);
+            if (!metadata) throw new Error(`No metadata in file: ${blogFile}`);
+            const blog = {
+                source: blogFile,
+                title: metadata.title,
+                date: new Date(metadata.date),
+                isPinned: !!metadata.isPinned,
+            };
+            blogs.push(blog);
+        } catch (error) {
+            console.log(error);
+        }
+    }
+    return blogs;
 }

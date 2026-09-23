@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  images: {
-    qualities: [75, 90],
-  },
+    /* config options here */
+    pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+    images: {
+        qualities: [75, 90],
+    },
 };
 
-export default nextConfig;
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);

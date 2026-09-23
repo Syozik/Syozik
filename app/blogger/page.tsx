@@ -1,28 +1,24 @@
-"use client";
+import { fetchBlogs } from "../utils/server_utils";
+import BlogsList from "./blogs_list";
 
-import { useEffect, useState } from "react";
-
-async function fetchBlogs(): Promise<number[]> {
-    return new Promise((resolve) => resolve([]));
-}
-
-export default function Blogger() {
-    const [articles, setArticles] = useState<number[]>([]);
-
-    useEffect(() => {
-        fetchBlogs().then((blogs) => {
-            setArticles(blogs);
-        });
-    }, []);
+export default async function Blogger() {
+    const blogs = await fetchBlogs();
+    blogs.sort((a, b) => {
+        if (a.isPinned) {
+            if (!b.isPinned) return -1;
+        } else {
+            if (b.isPinned) return 1;
+        }
+        if (a.date > b.date) return -1;
+        else return 1;
+    });
 
     return (
-        <div>
-            Here are some thoughts I found worth sharing on the web:
-            {articles.length ? (
-                articles.map((article, i) => <p key={i}>{article}</p>)
-            ) : (
-                <p> No articles present</p>
-            )}
+        <div className="mt-3 flex w-full flex-col gap-8 sm:mt-6">
+            <h1 className="max-w-prose text-2xl/snug font-medium tracking-tight">
+                Well, some writing.
+            </h1>
+            <BlogsList blogs={blogs} />
         </div>
     );
 }

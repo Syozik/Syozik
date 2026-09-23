@@ -11,3 +11,10 @@ export interface imagesInfo {
     >;
     tags: Record<string, string[]>;
 }
+
+export interface Blog {
+    source: string;
+    title: string;
+    date: Date;
+    isPinned?: boolean;
+}
