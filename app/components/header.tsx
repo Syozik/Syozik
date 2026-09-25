@@ -10,7 +10,7 @@ export default function Header() {
     useEffect(() => {
         const closeHeader = (ev: Event) => {
             const target = ev.target as HTMLElement;
-            if (isOpen && !target.closest("header")) {
+            if (isOpen && (!target.closest("header") || target.closest("a"))) {
                 setIsOpen(false);
             }
         };
