@@ -93,14 +93,14 @@ export async function fetchSolutions(): Promise<Set<string>> {
 }
 
 export async function fetchSolution(month: string, day: string): Promise<string | undefined> {
-    if (day.length === 1) {
-        day = `0${day}`;
-    }
-    let monthNumber: string | number = new Date(`2026 ${month} 1`).getMonth() + 1;
-    if (monthNumber < 10) {
-        monthNumber = `0${monthNumber}`;
-    }
     try {
+        if (day.length === 1) {
+            day = `0${day}`;
+        }
+        let monthNumber: string | number = new Date(`2026 ${month} 1`).getMonth() + 1;
+        if (monthNumber < 10) {
+            monthNumber = `0${monthNumber}`;
+        }
         const response = await octokit.request(
             `GET /repos/syozik/leetcode-daily/contents/2026/${month}/${day}_${monthNumber}.py`,
         );
@@ -111,4 +111,51 @@ export async function fetchSolution(month: string, day: string): Promise<string 
     } catch {
         return undefined;
     }
+}
+
+export function parseSolution(solution: string) {
+    const lines = solution.split("\n");
+    const url = lines[0].slice(1).trim();
+    let name = url;
+    const match = url.match(/problems\/([^\/]*)/);
+    if (match) {
+        name = match[1].split("-").join(" ");
+        name = name[0].toUpperCase() + name.slice(1);
+    }
+    let code = "";
+    const description: string[] = [];
+
+    let idx = lines[1] ? 1 : 2;
+    while (idx < lines.length) {
+        const line = lines[idx];
+        if (line && !line.startsWith("#")) {
+            break;
+        }
+        description.push(line.slice(2));
+        idx += 1;
+    }
+    while (idx < lines.length) {
+        const line = lines[idx];
+        if (line && line.startsWith("# <")) {
+            break;
+        }
+        code += line + "\n";
+        idx += 1;
+    }
+
+    const difficulty = lines[idx].match(/<(\w*)>/)?.[1] || "Medium";
+    const tags = lines[idx].match(/> (.*)/)?.[1] ?? "";
+    const runtime = parseFloat(lines[++idx].split(" ").at(-1) ?? "0");
+    const memory = parseFloat(lines[++idx].split(" ").at(-1) ?? "0");
+
+    return {
+        url,
+        name,
+        description,
+        code,
+        difficulty,
+        tags: tags.split(", "),
+        runtime,
+        memory,
+    };
 }
