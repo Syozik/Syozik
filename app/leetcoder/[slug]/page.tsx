@@ -1,16 +1,11 @@
 import { fetchSolution, parseSolution } from "@/app/utils/server_utils";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import hljs from "highlight.js";
 import python from "highlight.js/lib/languages/python";
 import { LinkSvg } from "@/app/components/svgs";
 
 hljs.registerLanguage("python", python);
-
-const DIFFICULTY_COLORS: Record<string, string> = {
-    Easy: "text-[#00b8a3] bg-[#00b8a3]/15",
-    Medium: "text-[#ffc01e] bg-[#ffc01e]/15",
-    Hard: "text-[#ff375f] bg-[#ff375f]/15",
-};
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -19,8 +14,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
     if (!solution) {
         return notFound();
     }
-    const { url, name, description, code, difficulty, tags, runtime, memory } =
-        parseSolution(solution);
+    const { url, name, description, code, difficulty, tags } = parseSolution(solution);
     const highlightedCode = hljs.highlight(code.trim(), { language: "python" }).value;
     const paragraphs = description
         .join("\n")
@@ -28,13 +22,30 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         .map((paragraph) => paragraph.trim())
         .filter(Boolean);
 
+    const shownTags = tags.filter(Boolean);
+
     return (
-        <article className="mt-3 flex w-full flex-col gap-6 sm:mt-6">
-            <header className="flex flex-col gap-2">
-                <p className="text-xs uppercase tracking-[1.5px] opacity-55">
-                    {month} {day}
-                </p>
-                <h1 className="text-2xl/snug font-medium tracking-tight">
+        <article className="mt-3 flex w-full flex-col sm:mt-6">
+            <Link
+                href="/leetcoder"
+                className="mb-6 w-fit font-mono text-xs uppercase tracking-widest opacity-55 transition-opacity hover:opacity-100"
+            >
+                ← All solutions
+            </Link>
+
+            <header className="flex flex-col gap-3 border-b border-foreground/10 pb-6">
+                <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs uppercase tracking-[1.5px] opacity-55">
+                        {month} {day}
+                    </span>
+                    <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-medium dark:bg-[#3c3c3c] bg-[#f0f0f0]`}
+                        style={{ color: `var(--difficulty-${difficulty.toLowerCase()})` }}
+                    >
+                        {difficulty}
+                    </span>
+                </div>
+                <h1 className="text-3xl/tight font-semibold tracking-tight">
                     {name}
                     <a
                         href={url}
@@ -42,81 +53,55 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                         rel="noopener noreferrer"
                         aria-label="Open problem on LeetCode"
                         title="Open problem on LeetCode"
-                        className="inline-flex size-6.5 flex-none items-center justify-center bg-background leading-none transition-colors hover:bg-[color-mix(in_oklab,var(--background)_88%,var(--foreground))]"
+                        className="ml-3 inline-flex size-7 -translate-y-0.75 items-center justify-center rounded-full border border-foreground/20 align-middle opacity-70 transition hover:border-foreground/60 hover:opacity-100"
                     >
                         <LinkSvg />
                     </a>
                 </h1>
-                <span
-                    className={`w-fit rounded-full px-2.5 py-0.5 text-xs font-medium ${DIFFICULTY_COLORS[difficulty] ?? "bg-foreground/10 opacity-70"}`}
-                >
-                    {difficulty}
-                </span>
-            </header>
-
-            {paragraphs.length > 0 && (
-                <div className="flex max-w-prose flex-col gap-3 text-base/relaxed opacity-85">
-                    {paragraphs.map((paragraph, i) => (
-                        <p key={i} className="whitespace-pre-line">
-                            {paragraph}
-                        </p>
-                    ))}
-                </div>
-            )}
-
-            <pre className="overflow-x-auto rounded-xl border border-foreground/10 bg-foreground/5 p-4">
-                <code
-                    className="font-mono text-sm/relaxed"
-                    dangerouslySetInnerHTML={{ __html: highlightedCode }}
-                />
-            </pre>
-
-            <footer className="flex flex-col gap-4 sm:justify-between">
-                {tags.some(Boolean) && (
+                {shownTags.length > 0 && (
                     <ul className="flex flex-wrap gap-2">
-                        {tags.filter(Boolean).map((tag) => (
+                        {shownTags.map((tag) => (
                             <li
                                 key={tag}
-                                className="rounded-full border border-foreground/40 px-2 font-mono text-xs/relaxed opacity-80"
+                                className="rounded-full border border-foreground/15 px-2 font-mono text-xs/relaxed opacity-70"
                             >
                                 {tag}
                             </li>
                         ))}
                     </ul>
                 )}
-                <div className="w-full overflow-hidden rounded-xl border border-foreground/10 sm:max-w-sm">
-                    <table className="w-full border-collapse font-mono text-[0.8rem]">
-                        <tbody className="divide-y divide-foreground/10">
-                            {[
-                                ["Runtime", runtime],
-                                ["Memory", memory],
-                            ].map(([label, beats]) => (
-                                <tr key={label}>
-                                    <th
-                                        scope="row"
-                                        className="w-0 px-4 py-3 text-left font-normal uppercase tracking-[1.5px] whitespace-nowrap opacity-55"
-                                    >
-                                        {label}
-                                    </th>
-                                    <td className="px-4 py-3">
-                                        <div className="flex items-center gap-3">
-                                            <div className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/10">
-                                                <div
-                                                    className="h-full rounded-full bg-foreground"
-                                                    style={{ width: `${beats}%` }}
-                                                />
-                                            </div>
-                                            <span className="whitespace-nowrap">
-                                                Beats {beats}%
-                                            </span>
-                                        </div>
-                                    </td>
-                                </tr>
+            </header>
+
+            <div className="flex flex-col gap-10 pt-8 lg:flex-row lg:items-start lg:gap-12">
+                {paragraphs.length > 0 && (
+                    <section className="flex flex-col gap-3 lg:sticky lg:top-20 lg:w-2/5 lg:flex-none">
+                        <h2 className="font-mono text-xs uppercase tracking-[1.5px] opacity-55">
+                            Problem
+                        </h2>
+                        <div className="flex max-w-prose flex-col gap-3 text-base/relaxed opacity-85">
+                            {paragraphs.map((paragraph, i) => (
+                                <p key={i} className="whitespace-pre-line">
+                                    {paragraph}
+                                </p>
                             ))}
-                        </tbody>
-                    </table>
-                </div>
-            </footer>
+                        </div>
+                    </section>
+                )}
+
+                <section className="flex min-w-0 flex-1 flex-col gap-3">
+                    <h2 className="font-mono text-xs uppercase tracking-[1.5px] opacity-55">
+                        Solution
+                    </h2>
+                    <div className="overflow-hidden rounded-xl border border-foreground/10 bg-foreground/5">
+                        <pre className="overflow-x-auto p-4">
+                            <code
+                                className="font-mono text-sm/relaxed"
+                                dangerouslySetInnerHTML={{ __html: highlightedCode }}
+                            />
+                        </pre>
+                    </div>
+                </section>
+            </div>
         </article>
     );
 }

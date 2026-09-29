@@ -24,23 +24,23 @@
 .tag,
 .loadMoreButton {
     padding: 0px 5px;
-    color: #ffffff;
-    background: #171717;
-    border: 1px solid #ffffff;
+    color: var(--foreground);
+    background: var(--background);
+    border: 1px solid var(--foreground);
     border-radius: 999px;
     cursor: pointer;
 
     &:hover {
-        background: color-mix(in oklab, #171717 88%, #ffffff);
+        background: color-mix(in oklab, var(--background) 88%, var(--foreground));
     }
 
     &.selected {
-        color: #171717;
-        background: #ffffff;
-        border-color: #171717;
+        color: var(--background);
+        background: var(--foreground);
+        border-color: var(--background);
 
         &:hover {
-            background: color-mix(in oklab, #ffffff 92%, #171717);
+            background: color-mix(in oklab, var(--foreground) 92%, var(--background));
         }
     }
 }
@@ -68,23 +68,23 @@
     width: 26px;
     height: 26px;
     line-height: 0;
-    color: #ffffff;
-    background: #171717;
-    border: 1px solid #ffffff;
+    color: var(--foreground);
+    background: var(--background);
+    border: 1px solid var(--foreground);
     border-radius: 999px;
     cursor: pointer;
 
     &:hover {
-        background: color-mix(in oklab, #171717 88%, #ffffff);
+        background: color-mix(in oklab, var(--background) 88%, var(--foreground));
     }
 
     &.selected {
-        color: #171717;
-        background: #ffffff;
-        border-color: #171717;
+        color: var(--background);
+        background: var(--foreground);
+        border-color: var(--background);
 
         &:hover {
-            background: color-mix(in oklab, #ffffff 92%, #171717);
+            background: color-mix(in oklab, var(--foreground) 92%, var(--background));
         }
     }
 }

@@ -5,6 +5,7 @@ import { imagesInfo } from "../types";
 import styles from "../style/photographer.module.css";
 import { shuffle } from "../utils/shared_utils";
 import Image from "next/image";
+import { Grid, Single } from "../components/svgs";
 
 const VISIBLE_TAGS = 5;
 const VISIBLE_IMAGES_STEP = 5;
@@ -19,24 +20,6 @@ function shuffledKeys(images: imagesInfo["images"]) {
     shuffle(order);
     return order;
 }
-
-const LAYOUTS = ["single", "grid"] as const;
-const LAYOUT_ICONS = {
-    single: (
-        <>
-            <rect width="18" height="18" x="3" y="3" rx="2" />
-            <path d="M3 12h18" />
-        </>
-    ),
-    grid: (
-        <>
-            <rect width="7" height="7" x="3" y="3" rx="1" />
-            <rect width="7" height="7" x="14" y="3" rx="1" />
-            <rect width="7" height="7" x="14" y="14" rx="1" />
-            <rect width="7" height="7" x="3" y="14" rx="1" />
-        </>
-    ),
-};
 
 function buildRows(sources: string[], images: imagesInfo["images"], containerWidth: number) {
     const rows: string[][] = [[]];
@@ -53,7 +36,7 @@ function buildRows(sources: string[], images: imagesInfo["images"], containerWid
 }
 
 export default function Gallery({ images, children }: { images: imagesInfo; children: ReactNode }) {
-    const [layout, setLayout] = useState<(typeof LAYOUTS)[number] | null>(null);
+    const [layout, setLayout] = useState<string | null>(null);
     const [expanded, setExpanded] = useState<boolean>(false);
     const [activeTags, setActiveTags] = useState<string[]>([]);
     const [visibleImages, setVisibleImages] = useState<number>(VISIBLE_IMAGES_STEP);
@@ -150,31 +133,26 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
             <div className="flex items-start justify-between gap-4">
                 {children}
                 <div role="group" aria-label="Layout" className={`${styles.tags} mt-1 shrink-0`}>
-                    {LAYOUTS.map((option) => (
                         <button
                             type="button"
-                            key={option}
-                            className={`${styles.shuffle} ${activeLayout === option ? styles.selected : ""}`}
-                            aria-label={`${option} layout`}
-                            title={`${option} layout`}
-                            aria-pressed={activeLayout === option}
-                            onClick={() => setLayout(option)}
+                            className={`${styles.shuffle} ${activeLayout === "single" ? styles.selected : ""}`}
+                            aria-label="single layout"
+                            title="single layout"
+                            aria-pressed={activeLayout === "single"}
+                            onClick={() => setLayout("single")}
                         >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="16"
-                                height="16"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            >
-                                {LAYOUT_ICONS[option]}
-                            </svg>
+                            <Single />
                         </button>
-                    ))}
+                        <button
+                            type="button"
+                            className={`${styles.shuffle} ${activeLayout === "grid" ? styles.selected : ""}`}
+                            aria-label="grid layout"
+                            title="grid layout"
+                            aria-pressed={activeLayout === "grid"}
+                            onClick={() => setLayout("grid")}
+                        >
+                            <Grid />
+                        </button>
                 </div>
             </div>
             <section ref={containerRef} className="flex flex-col gap-3">

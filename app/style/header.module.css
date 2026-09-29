@@ -2,6 +2,7 @@
     position: fixed;
     top: 0;
     left: 0;
+    z-index: 50;
     height: 100dvh;
     display: flex;
     align-items: center;
@@ -11,7 +12,9 @@
     display: grid;
     grid-template-columns: 0fr;
     height: 100%;
-    background: color-mix(in oklab, var(--background) 80%, transparent);
+    background: color-mix(in oklab, var(--background) 40%, transparent);
+    -webkit-backdrop-filter: blur(4px) saturate(180%);
+    backdrop-filter: blur(4px) saturate(180%);
     box-shadow: 1px 0 0 color-mix(in oklab, var(--foreground) 10%, transparent);
     transition: grid-template-columns 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -49,16 +52,15 @@
     }
 
     a {
-        color: var(--foreground);
+        color: color-mix(in oklab, var(--foreground) 79%, transparent);
         text-decoration: none;
-        opacity: 0.79;
-        transition: opacity 160ms ease;
+        transition: color 160ms ease;
     }
 }
 
 .list a:hover,
 .list a:focus-visible {
-    opacity: 1;
+    color: var(--foreground);
 }
 
 .toggle {
@@ -71,8 +73,8 @@
     cursor: pointer;
     color: var(--foreground);
     background: color-mix(in oklab, var(--background) 60%, transparent);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(4px) saturate(180%);
+    backdrop-filter: blur(4px) saturate(180%);
     border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
     border-left: 0;
     border-radius: 0 999px 999px 0;

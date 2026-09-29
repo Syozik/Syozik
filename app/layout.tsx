@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Rubik, Geist_Mono } from "next/font/google";
-import "highlight.js/styles/github-dark.css";
 import "./globals.css";
 import Header from "./components/header";
 
