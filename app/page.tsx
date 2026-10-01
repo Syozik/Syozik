@@ -22,7 +22,7 @@ export default function Homepage() {
                 <ul className={`${styles.routes} pl-5 list-disc`}>
                     <li>
                         <Link href="/leetcoder">
-                            My daily leetcode solutions (<i>wip 🛠️</i>)
+                            My daily leetcode solutions
                         </Link>
                     </li>
                     <li>

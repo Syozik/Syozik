@@ -3,6 +3,16 @@
 import Link from "next/link";
 import { formatDate } from "../utils/shared_utils";
 
+const WEEKDAYS = [
+    ["S", "Sunday"],
+    ["S", "Saturday"],
+    ["F", "Friday"],
+    ["Th", "Thursday"],
+    ["W", "Wednesday"],
+    ["T", "Tuesday"],
+    ["M", "Monday"],
+] as const;
+
 export async function Month({
     startDate,
     availableSolutions,
@@ -15,7 +25,7 @@ export async function Month({
         const date = startDate;
         let day = startDate.getDate();
         const dayOfTheWeek = startDate.getDay();
-        if (dayOfTheWeek) {
+        if (dayOfTheWeek > 0) {
             for (let i = 0; i < 7 - dayOfTheWeek; i++) {
                 days[0].push([null, false]);
             }
@@ -28,6 +38,9 @@ export async function Month({
             days.at(-1)!.push([day, availableSolutions.has(formatDate(date))]);
             day--;
         }
+        while (days.at(-1)!.length < 7) {
+            days.at(-1)!.push([null, false]);
+        }
         return days;
     };
 
@@ -39,6 +52,20 @@ export async function Month({
                 <caption className="mb-2 text-left text-xs uppercase tracking-[1.5px] opacity-55">
                     {month}
                 </caption>
+                <thead>
+                    <tr>
+                        {WEEKDAYS.map(([short, full]) => (
+                            <th
+                                key={full}
+                                scope="col"
+                                abbr={full}
+                                className="h-6 w-8 pb-1 text-center align-bottom font-mono text-[0.65rem] font-normal uppercase tracking-wider opacity-40"
+                            >
+                                {short}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
                 <tbody>
                     {days.map((week, i) => (
                         <tr key={i}>
