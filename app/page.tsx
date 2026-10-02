@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "./components/image";
 import Link from "next/link";
 import Socials from "./components/socials";
 import Poll from "./poll";
@@ -43,8 +43,6 @@ export default function Homepage() {
             </div>
             <Image
                 src="/very_professional_photo.jpg"
-                width={400}
-                height={600}
                 sizes="(max-width: 640px) 100vw, 224px"
                 className="aspect-3/2 w-full shrink-0 rounded-xl object-cover object-center sm:aspect-2/3 sm:w-56"
                 alt="very-professional-photo"

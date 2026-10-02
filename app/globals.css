@@ -33,3 +33,9 @@ body {
 main {
     padding: 20px;
 }
+
+img {
+    /* placeholder block while the image loads */
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
+    color: transparent;
+}

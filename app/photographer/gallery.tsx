@@ -5,34 +5,14 @@ import { imagesInfo } from "../types";
 import styles from "../style/photographer.module.css";
 import { shuffle } from "../utils/shared_utils";
 import { Grid, Single } from "../components/svgs";
+import Image from "../components/image";
 
 const VISIBLE_TAGS = 5;
 const VISIBLE_IMAGES_STEP = 5;
 const ROW_HEIGHT = 240;
-const PHOTO_WIDTHS = [480, 960, 1600];
 
-function photoSrcSet(source: string, fullWidth: number) {
-    const name = source.replace(/\.\w+$/, ".webp");
-    return [
-        ...PHOTO_WIDTHS.filter((w) => w < fullWidth).map((w) => `/images/${w}/${name} ${w}w`),
-        `/images/${source} ${fullWidth}w`,
-    ].join(", ");
-}
 const GAP = 8;
 
-function blurStyle(blurDataURL: string | undefined, width: number, height: number) {
-    if (!blurDataURL) return undefined;
-    const [w, h] = [400, Math.round((400 * height) / width)];
-    const svg =
-        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'>` +
-        `<filter id='b' color-interpolation-filters='sRGB'><feGaussianBlur stdDeviation='20'/>` +
-        `<feComponentTransfer><feFuncA type='discrete' tableValues='1 1'/></feComponentTransfer></filter>` +
-        `<image width='100%' height='100%' preserveAspectRatio='none' filter='url(#b)' href='${blurDataURL}'/></svg>`;
-    return {
-        backgroundImage: `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`,
-        backgroundSize: "cover",
-    };
-}
 const SERVER_ORDER: string[] = [];
 const noSubscribe = () => () => {};
 let pageLoadOrder: string[] | null = null;
@@ -235,8 +215,7 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
                     {shownRows.map((row, rowIndex) => (
                         <div key={row[0]} className={styles.row} style={{ gap: GAP }}>
                             {row.map((source) => {
-                                const { width, height, comment, date, blurDataURL } =
-                                    images.images[source];
+                                const { width, height, comment, date } = images.images[source];
                                 return (
                                     <figure
                                         key={source}
@@ -253,20 +232,14 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
                                             aria-label={`Open ${comment || "photo"} full size`}
                                             onClick={() => openPhoto(source)}
                                         >
-                                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                                            <img
+                                            <Image
                                                 src={"/images/" + source}
-                                                srcSet={photoSrcSet(source, width)}
-                                                width={width}
-                                                height={height}
-                                                style={blurStyle(blurDataURL, width, height)}
                                                 sizes={
                                                     activeLayout === "single"
                                                         ? "(max-width: 1024px) 100vw, 984px"
                                                         : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
                                                 }
                                                 alt={comment || "Photo"}
-                                                decoding="async"
                                                 loading={rowIndex === 0 ? "eager" : "lazy"}
                                                 fetchPriority={rowIndex === 0 ? "high" : "auto"}
                                             />
@@ -311,15 +284,9 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
                         className={styles.lightboxPhoto}
                         style={{ width: `min(95vw, ${(opened.width / opened.height) * 85}dvh)` }}
                     >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                             src={"/images/" + openSource}
-                            srcSet={photoSrcSet(openSource!, opened.width)}
-                            width={opened.width}
-                            height={opened.height}
-                            style={blurStyle(opened.blurDataURL, opened.width, opened.height)}
                             sizes="95vw"
-                            decoding="async"
                             alt={opened.comment || "Photo"}
                         />
                         {(opened.comment || opened.date) && (

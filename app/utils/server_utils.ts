@@ -3,19 +3,8 @@ import "server-only";
 import { promises as fs } from "fs";
 import { Blog, imagesInfo } from "../types";
 import { formatDate } from "./shared_utils";
+import photos from "../photos.json";
 import { Octokit } from "octokit";
-
-async function readDimensions(file: string) {
-    const { default: sharp } = await import("sharp");
-    const image = sharp(process.cwd() + "/public/images/" + file);
-    const { width = 0, height = 0, orientation } = await image.metadata();
-    // A tiny blurred version of the photo
-    const blur = await image.rotate().resize(10).webp({ quality: 70 }).toBuffer();
-    const blurDataURL = `data:image/webp;base64,${blur.toString("base64")}`;
-    return orientation && orientation >= 5
-        ? { width: height, height: width, blurDataURL }
-        : { width, height, blurDataURL };
-}
 
 export async function fetchImagesInfo(): Promise<imagesInfo> {
     let description;
@@ -26,14 +15,16 @@ export async function fetchImagesInfo(): Promise<imagesInfo> {
     }
     const images: imagesInfo["images"] = {};
     for (const [src, info] of Object.entries(JSON.parse(description))) {
-        try {
-            images[src] = {
-                ...(info as imagesInfo["images"][string]),
-                ...(await readDimensions(src)),
-            };
-        } catch {
-            console.warn(`File ${src} is missing.`);
+        const photo = (photos as Record<string, { width: number; height: number }>)[`/images/${src}`];
+        if (!photo) {
+            console.warn(`File ${src} is missing, run pnpm images.`);
+            continue;
         }
+        images[src] = {
+            ...(info as imagesInfo["images"][string]),
+            width: photo.width,
+            height: photo.height,
+        };
     }
     const sources = Object.keys(images);
     const tags: Record<string, string[]> = {};

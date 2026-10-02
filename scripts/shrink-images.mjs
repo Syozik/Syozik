@@ -43,3 +43,21 @@ for (const file of await fs.readdir(SOURCE)) {
             .toFile(variant);
     }
 }
+
+// Size and a tiny blur preview of every photo under public/, read by app/components/image.tsx.
+const photos = {};
+for (const file of (await fs.readdir("public", { recursive: true })).sort()) {
+    // skips the generated width variants, they share the original's entry
+    if (!/\.(jpe?g|png|webp)$/i.test(file) || /^images\/\d+\//.test(file)) {
+        continue;
+    }
+    const path = `public/${file}`;
+    const { width = 0, height = 0, orientation = 1 } = await sharp(path).metadata();
+    const blur = await sharp(path).rotate().resize(10).webp({ quality: 70 }).toBuffer();
+    photos[`/${file}`] = {
+        ...(orientation >= 5 ? { width: height, height: width } : { width, height }),
+        blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,
+    };
+}
+await fs.writeFile("app/photos.json", JSON.stringify(photos, null, 1) + "\n");
+console.log(`app/photos.json: ${Object.keys(photos).length} photos`);
