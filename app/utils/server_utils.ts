@@ -15,7 +15,9 @@ export async function fetchImagesInfo(): Promise<imagesInfo> {
     }
     const images: imagesInfo["images"] = {};
     for (const [src, info] of Object.entries(JSON.parse(description))) {
-        const photo = (photos as Record<string, { width: number; height: number }>)[`/images/${src}`];
+        const photo = (photos as Record<string, { width: number; height: number }>)[
+            `/images/${src}`
+        ];
         if (!photo) {
             console.warn(`File ${src} is missing, run pnpm images.`);
             continue;
@@ -61,11 +63,11 @@ export async function fetchBlogs(): Promise<Blog[]> {
     return blogs;
 }
 
-const octokit = new Octokit({
-    auth: process.env.GITHUB_TOKEN,
-});
-
 export async function fetchSolutions(): Promise<Set<string>> {
+    const octokit = new Octokit({
+        auth: process.env.GITHUB_TOKEN,
+        request: { signal: AbortSignal.timeout(10_000) },
+    });
     const solutions: Set<string> = new Set();
     try {
         const response = await octokit.request("GET /repos/syozik/leetcode-daily/contents/2026");
@@ -87,6 +89,10 @@ export async function fetchSolutions(): Promise<Set<string>> {
 }
 
 export async function fetchSolution(month: string, day: string): Promise<string | undefined> {
+    const octokit = new Octokit({
+        auth: process.env.GITHUB_TOKEN,
+        request: { signal: AbortSignal.timeout(10_000) },
+    });
     try {
         if (day.length === 1) {
             day = `0${day}`;

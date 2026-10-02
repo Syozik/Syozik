@@ -7,6 +7,8 @@ import { LinkSvg } from "@/app/components/svgs";
 
 hljs.registerLanguage("python", python);
 
+export const revalidate = 3600;
+
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const [month, day] = slug.split("-");

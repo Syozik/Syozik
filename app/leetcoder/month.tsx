@@ -75,7 +75,9 @@ export async function Month({
                                     className={`size-8 rounded-md bg-foreground/5 text-center align-middle font-mono text-xs text-foreground/40 empty:bg-transparent [&.available]:font-semibold [&.available]:text-foreground [&.available]:transition-opacity [&.available]:hover:opacity-80 [&.available>a]:flex [&.available>a]:size-full [&.available>a]:items-center [&.available>a]:justify-center ${hasSolution ? "available" : ""}`}
                                 >
                                     {hasSolution ? (
-                                        <Link href={`/leetcoder/${month}-${day}`}>{day}</Link>
+                                        <Link href={`/leetcoder/${month}-${day}`} prefetch={false}>
+                                            {day}
+                                        </Link>
                                     ) : (
                                         day
                                     )}
