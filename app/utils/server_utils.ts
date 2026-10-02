@@ -1,18 +1,20 @@
 import "server-only";
 
 import { promises as fs } from "fs";
-import sharp from "sharp";
 import { Blog, imagesInfo } from "../types";
 import { formatDate } from "./shared_utils";
 import { Octokit } from "octokit";
 
 async function readDimensions(file: string) {
-    const {
-        width = 0,
-        height = 0,
-        orientation,
-    } = await sharp(process.cwd() + "/public/images/" + file).metadata();
-    return orientation && orientation >= 5 ? { width: height, height: width } : { width, height };
+    const { default: sharp } = await import("sharp");
+    const image = sharp(process.cwd() + "/public/images/" + file);
+    const { width = 0, height = 0, orientation } = await image.metadata();
+    // A tiny blurred version of the photo
+    const blur = await image.rotate().resize(10).webp({ quality: 70 }).toBuffer();
+    const blurDataURL = `data:image/webp;base64,${blur.toString("base64")}`;
+    return orientation && orientation >= 5
+        ? { width: height, height: width, blurDataURL }
+        : { width, height, blurDataURL };
 }
 
 export async function fetchImagesInfo(): Promise<imagesInfo> {
@@ -50,8 +52,9 @@ export async function fetchBlogs(): Promise<Blog[]> {
     const blogFiles = await fs.readdir(process.cwd() + "/blogs");
     const blogs: Blog[] = [];
     for (const blogFile of blogFiles) {
+        if (!blogFile.endsWith(".mdx")) continue;
         try {
-            const { metadata } = await import(`@/blogs/${blogFile}`);
+            const { metadata } = await import(`@/blogs/${blogFile.slice(0, -4)}.mdx`);
             if (!metadata) throw new Error(`No metadata in file: ${blogFile}`);
             const blog = {
                 source: blogFile,

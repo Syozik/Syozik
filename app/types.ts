@@ -7,6 +7,7 @@ export interface imagesInfo {
             tags: string[];
             width: number;
             height: number;
+            blurDataURL?: string;
         }
     >;
     tags: Record<string, string[]>;

@@ -1,35 +1,51 @@
 {
-  "name": "syozik",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "images": "node scripts/shrink-images.mjs"
-  },
-  "dependencies": {
-    "@mdx-js/loader": "^3.1.1",
-    "@mdx-js/react": "^3.1.1",
-    "@next/mdx": "^16.3.5",
-    "@types/mdx": "^2.0.14",
-    "highlight.js": "^11.12.0",
-    "next": "16.3.5",
-    "octokit": "^5.0.5",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "sharp": "0.35.4"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.5",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  },
-  "packageManager": "pnpm@12.4.2"
+    "name": "syozik",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint",
+        "images": "node scripts/shrink-images.mjs",
+        "dev:vinext": "vite dev --port 3001",
+        "build:vinext": "vite build",
+        "start:vinext": "vite preview",
+        "deploy:vinext": "vinext-cloudflare deploy"
+    },
+    "dependencies": {
+        "@mdx-js/loader": "^3.1.1",
+        "@mdx-js/react": "^3.1.1",
+        "@next/mdx": "^16.3.5",
+        "@types/mdx": "^2.0.14",
+        "@vinext/cloudflare": "^1.0.0",
+        "highlight.js": "^11.12.0",
+        "next": "16.3.5",
+        "octokit": "^5.0.5",
+        "react": "19.2.8",
+        "react-dom": "19.2.8",
+        "react-server-dom-webpack": "^19.3.0",
+        "sharp": "0.35.4",
+        "vinext": "^1.0.0"
+    },
+    "devDependencies": {
+        "@cloudflare/vite-plugin": "2.0.0-beta.sha-238e489d5",
+        "@mdx-js/rollup": "^3.1.1",
+        "@tailwindcss/postcss": "^4",
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "@vitejs/plugin-react": "^6.1.1",
+        "@vitejs/plugin-rsc": "^0.5.35",
+        "cf": "1.0.0-beta.10",
+        "eslint": "^9",
+        "eslint-config-next": "16.3.5",
+        "postcss": "^8.5.28",
+        "tailwindcss": "^4",
+        "typescript": "^5",
+        "vite": "8.3.0",
+        "vite-css-modules": "^1.16.0"
+    },
+    "packageManager": "pnpm@12.4.2",
+    "type": "module"
 }

@@ -121,6 +121,7 @@
         border-radius: 6px;
         /* placeholder block while the image loads */
         background: color-mix(in oklab, var(--foreground) 6%, transparent);
+        color: transparent;
     }
 }
 
@@ -208,6 +209,7 @@
         width: 100%;
         height: auto;
         background: rgb(255 255 255 / 0.08);
+        color: transparent;
     }
 }
 

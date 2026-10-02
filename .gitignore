@@ -41,6 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 # files
-blogs/*
-public/images/*
 originals/
+/dist/
+.vinext/
+.cloudflare/
+.dev.vars

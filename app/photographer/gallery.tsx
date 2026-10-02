@@ -4,13 +4,35 @@ import { ReactNode, useLayoutEffect, useMemo, useRef, useState, useSyncExternalS
 import { imagesInfo } from "../types";
 import styles from "../style/photographer.module.css";
 import { shuffle } from "../utils/shared_utils";
-import Image from "next/image";
 import { Grid, Single } from "../components/svgs";
 
 const VISIBLE_TAGS = 5;
 const VISIBLE_IMAGES_STEP = 5;
 const ROW_HEIGHT = 240;
+const PHOTO_WIDTHS = [480, 960, 1600];
+
+function photoSrcSet(source: string, fullWidth: number) {
+    const name = source.replace(/\.\w+$/, ".webp");
+    return [
+        ...PHOTO_WIDTHS.filter((w) => w < fullWidth).map((w) => `/images/${w}/${name} ${w}w`),
+        `/images/${source} ${fullWidth}w`,
+    ].join(", ");
+}
 const GAP = 8;
+
+function blurStyle(blurDataURL: string | undefined, width: number, height: number) {
+    if (!blurDataURL) return undefined;
+    const [w, h] = [400, Math.round((400 * height) / width)];
+    const svg =
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}'>` +
+        `<filter id='b' color-interpolation-filters='sRGB'><feGaussianBlur stdDeviation='20'/>` +
+        `<feComponentTransfer><feFuncA type='discrete' tableValues='1 1'/></feComponentTransfer></filter>` +
+        `<image width='100%' height='100%' preserveAspectRatio='none' filter='url(#b)' href='${blurDataURL}'/></svg>`;
+    return {
+        backgroundImage: `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`,
+        backgroundSize: "cover",
+    };
+}
 const SERVER_ORDER: string[] = [];
 const noSubscribe = () => () => {};
 let pageLoadOrder: string[] | null = null;
@@ -133,26 +155,26 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
             <div className="flex items-start justify-between gap-4">
                 {children}
                 <div role="group" aria-label="Layout" className={`${styles.tags} mt-1 shrink-0`}>
-                        <button
-                            type="button"
-                            className={`${styles.shuffle} ${activeLayout === "single" ? styles.selected : ""}`}
-                            aria-label="single layout"
-                            title="single layout"
-                            aria-pressed={activeLayout === "single"}
-                            onClick={() => setLayout("single")}
-                        >
-                            <Single />
-                        </button>
-                        <button
-                            type="button"
-                            className={`${styles.shuffle} ${activeLayout === "grid" ? styles.selected : ""}`}
-                            aria-label="grid layout"
-                            title="grid layout"
-                            aria-pressed={activeLayout === "grid"}
-                            onClick={() => setLayout("grid")}
-                        >
-                            <Grid />
-                        </button>
+                    <button
+                        type="button"
+                        className={`${styles.shuffle} ${activeLayout === "single" ? styles.selected : ""}`}
+                        aria-label="single layout"
+                        title="single layout"
+                        aria-pressed={activeLayout === "single"}
+                        onClick={() => setLayout("single")}
+                    >
+                        <Single />
+                    </button>
+                    <button
+                        type="button"
+                        className={`${styles.shuffle} ${activeLayout === "grid" ? styles.selected : ""}`}
+                        aria-label="grid layout"
+                        title="grid layout"
+                        aria-pressed={activeLayout === "grid"}
+                        onClick={() => setLayout("grid")}
+                    >
+                        <Grid />
+                    </button>
                 </div>
             </div>
             <section ref={containerRef} className="flex flex-col gap-3">
@@ -213,7 +235,8 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
                     {shownRows.map((row, rowIndex) => (
                         <div key={row[0]} className={styles.row} style={{ gap: GAP }}>
                             {row.map((source) => {
-                                const { width, height, comment, date } = images.images[source];
+                                const { width, height, comment, date, blurDataURL } =
+                                    images.images[source];
                                 return (
                                     <figure
                                         key={source}
@@ -230,17 +253,20 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
                                             aria-label={`Open ${comment || "photo"} full size`}
                                             onClick={() => openPhoto(source)}
                                         >
-                                            <Image
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img
                                                 src={"/images/" + source}
+                                                srcSet={photoSrcSet(source, width)}
                                                 width={width}
                                                 height={height}
+                                                style={blurStyle(blurDataURL, width, height)}
                                                 sizes={
                                                     activeLayout === "single"
                                                         ? "(max-width: 1024px) 100vw, 984px"
                                                         : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 480px"
                                                 }
                                                 alt={comment || "Photo"}
-                                                quality={activeLayout === "single" ? 90 : 75}
+                                                decoding="async"
                                                 loading={rowIndex === 0 ? "eager" : "lazy"}
                                                 fetchPriority={rowIndex === 0 ? "high" : "auto"}
                                             />
@@ -285,12 +311,15 @@ export default function Gallery({ images, children }: { images: imagesInfo; chil
                         className={styles.lightboxPhoto}
                         style={{ width: `min(95vw, ${(opened.width / opened.height) * 85}dvh)` }}
                     >
-                        <Image
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
                             src={"/images/" + openSource}
+                            srcSet={photoSrcSet(openSource!, opened.width)}
                             width={opened.width}
                             height={opened.height}
+                            style={blurStyle(opened.blurDataURL, opened.width, opened.height)}
                             sizes="95vw"
-                            quality={90}
+                            decoding="async"
                             alt={opened.comment || "Photo"}
                         />
                         {(opened.comment || opened.date) && (
