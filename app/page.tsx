@@ -32,7 +32,7 @@ export default function Homepage() {
                         <Link href="/blogger">My blog</Link>
                     </li>
                     <li>
-                        <Link href="https://azul.syozik.dev">Azul board game</Link>
+                        <Link href="https://azul.syozik.dev">Azul board game (currently offline)</Link>
                     </li>
                 </ul>
                 <div className="flex flex-wrap items-center gap-2">
