@@ -2,7 +2,8 @@ import { fetchBlogs } from "../utils/server_utils";
 import BlogsList from "./blogs_list";
 
 export default async function Blogger() {
-    const blogs = await fetchBlogs();
+    let blogs = await fetchBlogs();
+    blogs = blogs.filter((blog) => !blog.isHidden);
     blogs.sort((a, b) => {
         if (a.isPinned) {
             if (!b.isPinned) return -1;

@@ -4,7 +4,15 @@ import Socials from "./components/socials";
 import Poll from "./poll";
 import styles from "./style/page.module.css";
 
-export default function Homepage() {
+export default async function Homepage() {
+    let isAzulOnline = false;
+    try {
+        const res = await fetch("https://azul.syozik.dev");
+        if (res.status === 200) {
+            isAzulOnline = true;
+        }
+    } catch {}
+
     return (
         <div className="flex w-full flex-col-reverse items-center gap-6 sm:flex-row sm:items-start sm:gap-10">
             <div className="max-w-prose space-y-4 text-base/relaxed">
@@ -21,9 +29,7 @@ export default function Homepage() {
                 <p className="m-0">Here is a website map: </p>
                 <ul className={`${styles.routes} pl-5 list-disc`}>
                     <li>
-                        <Link href="/leetcoder">
-                            My daily leetcode solutions
-                        </Link>
+                        <Link href="/leetcoder">My daily leetcode solutions</Link>
                     </li>
                     <li>
                         <Link href="/photographer">My photography</Link>
@@ -32,7 +38,9 @@ export default function Homepage() {
                         <Link href="/blogger">My blog</Link>
                     </li>
                     <li>
-                        <Link href="https://azul.syozik.dev">Azul board game (currently offline)</Link>
+                        <Link href={isAzulOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
+                            Azul board game {isAzulOnline ? "" : "(currently offline)"}
+                        </Link>
                     </li>
                 </ul>
                 <div className="flex flex-wrap items-center gap-2">

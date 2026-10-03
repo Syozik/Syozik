@@ -17,4 +17,5 @@ export interface Blog {
     title: string;
     date: Date;
     isPinned?: boolean;
+    isHidden?: boolean;
 }

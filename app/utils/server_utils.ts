@@ -50,10 +50,9 @@ export async function fetchBlogs(): Promise<Blog[]> {
             const { metadata } = await import(`@/blogs/${blogFile.slice(0, -4)}.mdx`);
             if (!metadata) throw new Error(`No metadata in file: ${blogFile}`);
             const blog = {
+                ...metadata,
                 source: blogFile,
-                title: metadata.title,
                 date: new Date(metadata.date),
-                isPinned: !!metadata.isPinned,
             };
             blogs.push(blog);
         } catch (error) {
