@@ -4,14 +4,20 @@ import Socials from "./components/socials";
 import Poll from "./poll";
 import styles from "./style/page.module.css";
 
+export const revalidate = 60;
+
 export default async function Homepage() {
     let isAzulOnline = false;
     try {
-        const res = await fetch("https://azul.syozik.dev");
+        const res = await fetch("https://azul.syozik.dev", {
+            signal: AbortSignal.timeout(2000),
+        });
         if (res.status === 200) {
             isAzulOnline = true;
         }
-    } catch {}
+    } catch (e) {
+        console.error("azul check failed", e);
+    }
 
     return (
         <div className="flex w-full flex-col-reverse items-center gap-6 sm:flex-row sm:items-start sm:gap-10">

@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import vinext from "vinext";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { kvDataAdapter } from "@vinext/cloudflare/cache/kv-data-adapter";
-import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adapter";
 import { imagesOptimizer } from "@vinext/cloudflare/images/images-optimizer";
 import { createHash } from "node:crypto";
 import { patchCssModules } from "vite-css-modules";
@@ -13,7 +12,7 @@ export default defineConfig({
         patchCssModules({ exportMode: "default" }),
         // vinext auto-injects @mdx-js/rollup with plugins from next.config
         vinext({
-            cache: { data: kvDataAdapter(), cdn: staticAssetsAdapter() },
+            cache: { data: kvDataAdapter() },
             prerender: { routes: "*" },
             images: { optimizer: imagesOptimizer() },
         }),
