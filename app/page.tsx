@@ -48,6 +48,11 @@ export default async function Homepage() {
                             Azul board game {isAzulOnline ? "" : "(currently offline)"}
                         </Link>
                     </li>
+                    <li>
+                        <Link href="https://lofit.syozik.dev">
+                            Lofit - finance tracker (mobile-first, wip 🛠️)
+                        </Link>
+                    </li>
                 </ul>
                 <div className="flex flex-wrap items-center gap-2">
                     If you want to see more of me for some reason: <Socials />
