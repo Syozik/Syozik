@@ -1,20 +1,14 @@
 import "server-only";
 
-import { promises as fs } from "fs";
 import { Blog, imagesInfo } from "../types";
 import { formatDate } from "./shared_utils";
 import photos from "../photos.json";
+import description from "../../public/images/description.json";
 import { Octokit } from "octokit";
 
 export async function fetchImagesInfo(): Promise<imagesInfo> {
-    let description;
-    try {
-        description = await fs.readFile(process.cwd() + "/public/images/description.json", "utf8");
-    } catch {
-        return { images: {}, tags: {} };
-    }
     const images: imagesInfo["images"] = {};
-    for (const [src, info] of Object.entries(JSON.parse(description))) {
+    for (const [src, info] of Object.entries(description)) {
         const photo = (photos as Record<string, { width: number; height: number }>)[
             `/images/${src}`
         ];
@@ -42,22 +36,18 @@ export async function fetchImagesInfo(): Promise<imagesInfo> {
 }
 
 export async function fetchBlogs(): Promise<Blog[]> {
-    const blogFiles = await fs.readdir(process.cwd() + "/blogs");
+    const modules = import.meta.glob("/blogs/*.mdx", { eager: true }) as unknown as Record<
+        string,
+        { metadata?: Omit<Blog, "source"> }
+    >;
     const blogs: Blog[] = [];
-    for (const blogFile of blogFiles) {
-        if (!blogFile.endsWith(".mdx")) continue;
-        try {
-            const { metadata } = await import(`@/blogs/${blogFile.slice(0, -4)}.mdx`);
-            if (!metadata) throw new Error(`No metadata in file: ${blogFile}`);
-            const blog = {
-                ...metadata,
-                source: blogFile,
-                date: new Date(metadata.date),
-            };
-            blogs.push(blog);
-        } catch (error) {
-            console.log(error);
+    for (const [path, { metadata }] of Object.entries(modules)) {
+        const blogFile = path.split("/").at(-1)!;
+        if (!metadata) {
+            console.log(`No metadata in file: ${blogFile}`);
+            continue;
         }
+        blogs.push({ ...metadata, source: blogFile, date: new Date(metadata.date) });
     }
     return blogs;
 }
