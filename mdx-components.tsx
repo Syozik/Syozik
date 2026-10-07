@@ -1,6 +1,6 @@
 import type { MDXComponents } from "mdx/types";
 
-const components: MDXComponents = {
+export const components: MDXComponents = {
     h1: (props) => <h1 className="mt-10 mb-4 text-3xl/tight font-bold" {...props} />,
     h2: (props) => <h2 className="mt-8 mb-3 text-2xl/snug font-semibold" {...props} />,
     h3: (props) => <h3 className="mt-6 mb-2 text-xl/snug font-semibold" {...props} />,

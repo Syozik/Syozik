@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { components } from "@/mdx-components";
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
@@ -26,7 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                 </time>
             </div>
             <div className="pt-2 [&>*:first-child]:mt-4">
-                <Post />
+                <Post components={components} />
             </div>
         </article>
     );
