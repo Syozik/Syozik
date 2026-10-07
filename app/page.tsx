@@ -7,13 +7,13 @@ import styles from "./style/page.module.css";
 export const revalidate = 60;
 
 export default async function Homepage() {
-    let isAzulOnline = false;
+    let isOnline = false;
     try {
         const res = await fetch("https://azul.syozik.dev", {
             signal: AbortSignal.timeout(2000),
         });
         if (res.status === 200) {
-            isAzulOnline = true;
+            isOnline = true;
         }
     } catch (e) {
         console.error("azul check failed", e);
@@ -44,12 +44,12 @@ export default async function Homepage() {
                         <Link href="/blogger">My blog</Link>
                     </li>
                     <li>
-                        <Link href={isAzulOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
-                            Azul board game {isAzulOnline ? "" : "(currently offline)"}
+                        <Link href={isOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
+                            Azul board game {isOnline ? "" : "(currently offline)"}
                         </Link>
                     </li>
                     <li>
-                        <Link href="https://lofit.syozik.dev">
+                        <Link href={isOnline ? "https://lofit.syozik.dev" : "#"}>
                             Lofit - finance tracker (mobile-first, wip 🛠️)
                         </Link>
                     </li>
