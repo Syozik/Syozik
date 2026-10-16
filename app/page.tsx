@@ -43,17 +43,27 @@ export default async function Homepage() {
                     <li>
                         <Link href="/blogger">My blog</Link>
                     </li>
-                    <li>
-                        <Link href={isOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
-                            Azul board game {isOnline ? "" : "(currently offline)"}
-                        </Link>
-                    </li>
-                    <li>
-                        <Link href={isOnline ? "https://lofit.syozik.dev" : "#"}>
-                            Lofit - finance tracker (mobile-first, wip 🛠️)
-                        </Link>
-                    </li>
                 </ul>
+                <div> 
+                    <p>Some of my current projects that I'm working on right now</p>
+                    <ul className={`${styles.routes} pl-5 list-disc`}>
+                        <li>
+                            <Link href={isOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
+                                Azul board game {isOnline ? "" : "(currently offline)"}
+                            </Link>
+                        </li>
+                        <li>
+                            <Link href={isOnline ? "https://lofit.syozik.dev" : "#"}>
+                                lofit - finance tracker (mobile-first, wip 🛠️)
+                            </Link>
+                        </li>
+                        <li>
+                            <a href="https://github.com/Syozik/zen-vim">
+                               zen-vim - vim motions for Zen Browser's sidebar and splits
+                            </a>
+                        </li>
+                    </ul>
+                </div>
                 <div className="flex flex-wrap items-center gap-2">
                     If you want to see more of me for some reason: <Socials />
                 </div>
