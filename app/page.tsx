@@ -45,7 +45,7 @@ export default async function Homepage() {
                     </li>
                 </ul>
                 <div> 
-                    <p>Some of my current projects that I'm working on right now</p>
+                    <p>Some of my current projects that I&apos;m working on right now</p>
                     <ul className={`${styles.routes} pl-5 list-disc`}>
                         <li>
                             <Link href={isOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
@@ -53,8 +53,8 @@ export default async function Homepage() {
                             </Link>
                         </li>
                         <li>
-                            <Link href={isOnline ? "https://lofit.syozik.dev" : "#"}>
-                                lofit - finance tracker (mobile-first, wip 🛠️)
+                            <Link href="/blogger/lofit">
+                                lofit - finance tracker (mobile-first, still in beta 🛠️)
                             </Link>
                         </li>
                         <li>

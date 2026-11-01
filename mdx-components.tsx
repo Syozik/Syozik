@@ -6,12 +6,7 @@ export const components: MDXComponents = {
     h3: (props) => <h3 className="mt-6 mb-2 text-xl/snug font-semibold" {...props} />,
     h4: (props) => <h4 className="mt-5 mb-2 text-lg/snug font-semibold" {...props} />,
     p: (props) => <p className="my-4 text-base/relaxed" {...props} />,
-    a: (props) => (
-        <a
-            className="underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground"
-            {...props}
-        />
-    ),
+    a: (props) => <a className="link" {...props} />,
     ul: (props) => <ul className="my-4 list-disc space-y-1 pl-6" {...props} />,
     ol: (props) => <ol className="my-4 list-decimal space-y-1 pl-6" {...props} />,
     li: (props) => <li className="text-base/relaxed" {...props} />,

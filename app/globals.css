@@ -39,3 +39,12 @@ img {
     background: color-mix(in oklab, var(--foreground) 6%, transparent);
     color: transparent;
 }
+.link {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, var(--foreground) 40%, transparent);
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-color: var(--foreground);
+  }
+}
