@@ -579,6 +579,16 @@
   "height": 2560,
   "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQAgCdASoKAA0AAkA4JZQC7AD+loTY3mYAAP3HA/m33pw5nxtbnfgGI9lGpFzvHxdmvKDDfiHBiRQiLKGkQWTsmQGi74a3xGaAOlDqRor1LJ5zTA1AAA=="
  },
+ "/images/PXL_20251122_181838374.jpg": {
+  "width": 1928,
+  "height": 2560,
+  "blurDataURL": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAQCdASoKAA0AAkA4JaACdADcHhkZ/QAA/sJFHk4s8JwrKoo6ZD4Fqtbro4iuadnfJHAGXIEwQDz4hoMFrORL+V7qrmUPloNKLrbf7PM/rR8+AwAAAA=="
+ },
+ "/images/PXL_20251212_194209106.jpg": {
+  "width": 1928,
+  "height": 2560,
+  "blurDataURL": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAAAQAgCdASoKAA0AAkA4JYwCdAEPDqBrIUcAAP79nLtEIUdgJCTqOz56knK04SybSBADN9qaqn1fmXq3y0mdI6zhFDHWQCMAAAA="
+ },
  "/images/PXL_20260406_161754388.jpg": {
   "width": 2560,
   "height": 1928,
@@ -604,6 +614,36 @@
   "height": 1648,
   "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAQCdASoKAAYAAkA4JQBOgCHHhL0UAAD+wrMugPoSH2BBeGCcuZc+SSpiaaQSs2rWLFzMNO324r4fzBRmO7LkRmPIYHX0pkSuYlRWQTiaJ6AA"
  },
+ "/images/PXL_20260929_164230672.jpg": {
+  "width": 2560,
+  "height": 1928,
+  "blurDataURL": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoKAAgAAkA4JQBYdhuVM1PMAAD+92vefd5bZWqGWVfWJjbj3yib8CHVPum8fjx36xZ29ZZwLYXn4mI0QQaPqAAA"
+ },
+ "/images/PXL_20261023_135621916.jpg": {
+  "width": 1928,
+  "height": 2560,
+  "blurDataURL": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQAgCdASoKAA0AAkA4JZgCdADPyb3qSVQAAP7xpJ4+bQC6FA7OlX8Qx9V+FEwc6VLIl1a+BZKr7HXDCz981PHeAGJj0AIp1vF0zMoBSksytG/Kfbg9w86NSCqYEz82YaAAAA=="
+ },
+ "/images/PXL_20261025_114644657.jpg": {
+  "width": 1928,
+  "height": 2560,
+  "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoKAA0AAkA4JQBOgCIQeyJRe8LWAAD+9tsjK9kNym+NYtn4v+UFxuDvqcTX4RQEwBe7P75VtzPRQ2OSqhx67rNRSgJSVFX5taXjs0RE25TTgSMvSQMAAA=="
+ },
+ "/images/PXL_20261105_065440954~2.jpg": {
+  "width": 1928,
+  "height": 2560,
+  "blurDataURL": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADwAQCdASoKAA0AAkA4JZwCdAEWPT2Q3gAA/H3eo/fX+CgbiMJMAA=="
+ },
+ "/images/PXL_20261117_191818052.RAW-01.jpg": {
+  "width": 2560,
+  "height": 1928,
+  "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAADQAQCdASoKAAgAAkA4JZQCdAD0INdLAAD++5+J+l/atP69Kbssk6aDW2/BZzzQ8Z9VDA0AIz1WSmv3KKqasqjwAAA="
+ },
+ "/images/PXL_20261123_210842817.RAW-01.jpg": {
+  "width": 2560,
+  "height": 1928,
+  "blurDataURL": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAQAgCdASoKAAgAAkA4JZACdLoAArdVIgeAAP75+8sdhFqR0dOYMFta6UQ2eigRZF05qpEEwybbDVr2WzDg304abmXb7ghK0fIkcwfcf4avoBkB5PZgAAAA"
+ },
  "/images/YOSHIDA_DEMO-5.jpg": {
   "width": 1753,
   "height": 2560,
@@ -623,6 +663,36 @@
   "width": 1930,
   "height": 2560,
   "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQAgCdASoKAA0AAkA4JZQCsAEPDG97HUTAAP7Qk1BBw1Ls5aYNgoSbp8F+RfftyyIsyoPW+odhmMqviblcXWb7BfSfTCTGrzweshveE6PaAazW4i5zcdgBNIxAAA=="
+ },
+ "/lofit-1.png": {
+  "width": 2880,
+  "height": 1800,
+  "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAAAwAQCdASoKAAYAAkA4JaQAA3AA/vqoGTPMwl/qeTNaD1HAAAA="
+ },
+ "/mobile-2-accounts.png": {
+  "width": 780,
+  "height": 1688,
+  "blurDataURL": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQAwCdASoKABYAPp0+mUgloyKhMAgAsBOJZ2kfV5kTx+AA/vYKu8+Z88c0KiKRCk7rZ9zbpX0g4lWZ3kP9AVggAAA="
+ },
+ "/mobile-4-settings.png": {
+  "width": 780,
+  "height": 1688,
+  "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAwCdASoKABYAPp0+mUgloyKhMAgAsBOJaQAAW+i2oAAA/vlvYktPVCLkCs+LY9+bKgYlmcRrf4W9HegAAA=="
+ },
+ "/niri.png": {
+  "width": 1920,
+  "height": 1080,
+  "blurDataURL": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoKAAYAAkA4JYwCdADczR4kAAD+/FJ/0inpWcRlM3n9yQSh/AA="
+ },
+ "/screenshot_1.png": {
+  "width": 1888,
+  "height": 979,
+  "blurDataURL": "data:image/webp;base64,UklGRjAAAABXRUJQVlA4ICQAAABwAQCdASoKAAUAAkA4JZQCdAFAAAD++UYcgSPOWVZpEFoBgAA="
+ },
+ "/screenshot_2.png": {
+  "width": 1888,
+  "height": 979,
+  "blurDataURL": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADQAQCdASoKAAUAAkA4JZQCdAEQ+RGlWAD++Yn5DsCiYNbGhj/20/QNjOWLUjBA3mua7WOq7wfFmraAAAA="
  },
  "/very_professional_photo.jpg": {
   "width": 1200,
