@@ -48,19 +48,19 @@ export default async function Homepage() {
                     <p>Some of my current projects that I&apos;m working on right now</p>
                     <ul className={`${styles.routes} pl-5 list-disc`}>
                         <li>
-                            <Link href={isOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
-                                Azul board game {isOnline ? "" : "(currently offline)"}
-                            </Link>
+                            <a href="https://github.com/Syozik/zen-vim">
+                               zen-vim - vim motions for Zen Browser&apos;s sidebar and splits
+                            </a>
                         </li>
                         <li>
                             <Link href="/blogger/lofit">
-                                lofit - finance tracker (mobile-first, still in beta 🛠️)
+                                lofit - &quot;yet another finance tracker&quot;
                             </Link>
                         </li>
                         <li>
-                            <a href="https://github.com/Syozik/zen-vim">
-                               zen-vim - vim motions for Zen Browser's sidebar and splits
-                            </a>
+                            <Link href={isOnline ? "https://azul.syozik.dev" : "/blogger/azul"}>
+                                Azul board game. Development is finished {isOnline ? "" : "(currently offline)"}
+                            </Link>
                         </li>
                     </ul>
                 </div>
